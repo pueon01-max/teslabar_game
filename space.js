@@ -24,7 +24,7 @@ void main(){vec2 p=(u*2.-1.)*vec2(as,1.);vec3 o=k==0?glass(p):k==1?aurora(p):k==
 const m=new T.ShaderMaterial({vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:FS,depthTest:false,depthWrite:false,toneMapped:false,uniforms:{t:{value:12},as:{value:1},c:{value:new T.Color('#fff')},k:{value:0}}});
 const s=new T.Scene(),cam=new T.OrthographicCamera(-1,1,1,-1,0,1);s.add(new T.Mesh(new T.PlaneGeometry(2,2),m));let rt=null,tick=0;
 Q.space={fit(w,h){const q=Math.min(1,520/Math.max(w,h*.62)),W=Math.max(2,Math.round(w*q)),H=Math.max(2,Math.round(h*q));if(rt&&rt.width==W&&rt.height==H)return;rt?.dispose();rt=new T.WebGLRenderTarget(W,H,{type:T.HalfFloatType,depthBuffer:false});m.uniforms.as.value=w/h;tick=0;Q.space.on()},
- on(){sc.background=rt&&!Q.live?rt.texture:null},
+ on(){sc.background=Q.live||(rt?rt.texture:null)},
  draw(t,now){if(!rt||Q.live)return;if(!now&&tick++%2)return;m.uniforms.t.value=calm?12:12+t*.001;m.uniforms.k.value=S.space|0;m.uniforms.c.value.set(Q.cur().st);const o=gl.getRenderTarget();gl.setRenderTarget(rt);gl.render(s,cam);gl.setRenderTarget(o)}};
 }
 }
