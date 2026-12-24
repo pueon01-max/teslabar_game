@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>테슬라 큐빅 스튜디오</title>
+<meta name="description" content="내 기기를 골라 큐빅으로 꾸미고, 카메라로 내 손에 쥐어보세요. 19세 이상만 이용할 수 있어요.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="rating" content="adult">
+<meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="테슬라 큐빅 스튜디오"><meta property="og:description" content="꾸미고, 내 손에 쥐어보세요. 19세 이상만 이용할 수 있어요."><meta property="og:image" content="https://pueon01-max.github.io/teslabar_game/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://pueon01-max.github.io/teslabar_game/"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#3a2030">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{color-scheme:light;--st:#c9567c;--ink:#1d1418;--soft:#6d5c64;--line:#e9dfe3;--hot:#b8285a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;display:grid;grid-template-rows:minmax(0,1fr) auto;background:#3a2030;color:var(--ink);font:16px/1.5 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overflow:hidden}
+h1,h2,p{margin:0}button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.stage{position:relative;overflow:hidden;color:#fff;background:var(--st)}
+.stage canvas,.stage video,#still{position:absolute;inset:0;width:100%;height:100%}
+#cv{touch-action:none;display:block}#cam,#still{object-fit:cover}#occ{pointer-events:none}.mir{transform:scaleX(-1)}
+.top{position:absolute;z-index:4;inset:14px 16px auto;display:flex;justify-content:space-between;gap:12px;pointer-events:none}
+.top,#tip{text-shadow:0 1px 10px #0007}.top h1{font-size:22px;line-height:1.15;font-weight:750;letter-spacing:-.025em}.top p{font-size:14px;margin-top:3px}
+.pill{pointer-events:auto;min-height:44px;padding:0 14px;border:1px solid #ffffff8c;border-radius:99px;background:none;font-size:14px;white-space:nowrap}
+.views{position:absolute;z-index:4;right:10px;bottom:12px;display:flex;gap:6px}.views .pill{padding:0 12px}
+#tip{position:absolute;z-index:4;left:16px;right:150px;bottom:20px;font-size:14.5px;font-weight:600;line-height:1.35;pointer-events:none}
+#wait{position:absolute;inset:auto 16px 50%;text-align:center;font-size:15px}
+</style>
+<main class="stage" id="stage">
+  <video id="cam" playsinline muted hidden></video><img id="still" alt="내가 고른 사진" hidden>
+  <canvas id="cv" aria-label="스톤을 박는 3D 기기"></canvas><canvas id="occ" hidden></canvas>
+  <div class="top"><div><h1 id="ttl">테슬라 큐빅 스튜디오</h1><p id="sub">어디든 그으면 스톤이 박혀요</p></div><button class="pill" id="snd">소리 켜짐</button></div>
+  <p id="wait">기기를 꺼내는 중이에요</p>
+  <p id="tip" aria-live="polite"></p>
+  <div class="views" id="views" role="group" aria-label="보는 방향" hidden><button class="pill" id="v-0">앞</button><button class="pill" id="v-1">옆</button><button class="pill" id="v-2">뒤</button></div>
+
+  <style>
+  .meet{position:absolute;z-index:5;inset:auto 0 0;padding:14px 16px max(18px,env(safe-area-inset-bottom));display:grid;gap:12px;justify-items:center;background:linear-gradient(#0000,#000a)}
+  .meet p{font-size:15px;font-weight:600;text-align:center;text-shadow:0 1px 6px #000a;max-width:34ch}
+  .meet div{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}.meet .pill{background:#0006}
+  #puff{width:92px;height:92px;border-radius:50%;border:3px solid #fff;background:conic-gradient(#fff var(--p,0%),#ffffff2e 0);color:#fff;font-weight:720;font-size:15px;line-height:1.2;touch-action:none;user-select:none;-webkit-user-select:none;text-shadow:0 1px 4px #000}
+  #puff span{display:grid;place-items:center;width:72px;height:72px;margin:auto;border-radius:50%;background:#1d1418}
+  </style>
+  <div class="meet" id="meet" hidden>
+    <p id="mmsg" aria-live="polite"></p>
+    <div><button class="pill" id="shot">사진 저장</button><button id="puff" aria-label="꾹 눌러 베이핑해보기"><span>꾹 눌러<br>베이핑</span></button><button class="pill" id="flip">카메라 전환</button></div>
+    <div><button class="pill" id="photo">사진 위에 올리기</button><button class="pill" id="mback">꾸미기로 돌아가기</button></div>
+    <input type="file" id="file" accept="image/*" hidden>
+  </div>
+</main>
+
+<style>
+.panel{position:relative;z-index:3;background:#fff;border-radius:24px 24px 0 0;padding:10px 0 max(12px,env(safe-area-inset-bottom))}
+.panel>div{display:grid;gap:9px;max-width:640px;margin-inline:auto}
+.row{display:flex;gap:7px;padding-inline:16px;overflow-x:auto;scrollbar-width:none;align-items:center}.row::-webkit-scrollbar{display:none}.row>*{flex:none}
+.row button{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:99px;background:none;font-size:15px;font-weight:560;white-space:nowrap}
+.row button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.tabs{gap:4px;border-bottom:1px solid var(--line)}.tabs button{border:0;border-radius:0;padding:0 12px;color:var(--soft);font-weight:620}.tabs button[aria-pressed=true]{background:none;color:var(--ink);box-shadow:inset 0 -3px var(--ink)}
+.box{display:grid;gap:8px;min-height:150px;align-content:start}
+.sw button{width:44px;height:44px;padding:4px;border:2px solid #0000;border-radius:12px}.sw button[aria-pressed=true]{border-color:var(--ink);background:none}.sw svg{display:block;width:100%;height:100%}
+.sw i{display:block;width:100%;height:100%;border-radius:50%;border:1px solid #0002}
+.sw{gap:3px}
+#pick{width:44px;height:44px;padding:0;border:0;background:none}
+label.r{display:grid;grid-template-columns:3.2em minmax(0,1fr) 3.6em;gap:10px;align-items:center;font-size:14.5px;font-weight:600;padding-inline:16px}label.r input{width:100%;height:32px;accent-color:var(--hot)}label.r output{font-weight:500;color:var(--soft);text-align:end}
+#say{flex:1;height:48px;border:2px solid var(--line);border-radius:12px;padding:0 14px;font-size:17px;font-weight:650}
+.main{min-height:50px!important;flex:1!important;border:0!important;border-radius:14px!important;background:var(--hot)!important;color:#fff;font-weight:700!important;font-size:16px!important}
+.note{padding-inline:16px;font-size:14px;color:var(--soft)}
+.gate,.done{padding:10px 20px 6px}.gate h2,.done h2{font-size:25px;line-height:1.2;letter-spacing:-.025em;font-weight:750}.gate p,.done p{color:var(--soft);font-size:15px}.gate .row,.done .row{padding:0;flex-wrap:wrap}.gate .row button,.done .row button{border-radius:14px;min-height:50px}
+.done ul{margin:0;padding:0;list-style:none;border-top:1px solid var(--line);max-height:20vh;overflow:auto}.done li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}.done b{font-weight:680;white-space:nowrap}
+body.on-meet{grid-template:minmax(0,1fr)/minmax(0,1fr)!important}.on-meet .panel,.on-meet .views,.on-meet #tip{display:none}
+@media(min-width:820px){body{grid-template:minmax(0,1fr)/minmax(0,1fr) 400px}.panel{border-radius:0;display:grid;align-content:center;overflow:auto}.panel>div{gap:14px;width:100%}.row:not(.tabs){flex-wrap:wrap}.box{min-height:260px}.top{inset:26px 28px auto}.top h1{font-size:32px}.top p{font-size:16px}#tip{left:28px;bottom:26px}.done ul{max-height:40vh}}
+@media(max-height:700px) and (max-width:819px){.box{min-height:104px}.panel>div{gap:6px}}
+</style>
+<section class="panel" aria-label="꾸미기 도구">
+  <div class="gate" id="gate">
+    <h2>내 기기를 골라 마음대로 꾸며보세요</h2>
+    <p id="gmsg">다 꾸미면 카메라로 내 손에 쥐어볼 수 있어요. 성인용 제품 체험이라 19세 이상만 할 수 있고, 공식몰에서는 본인인증 뒤에 열려요.</p>
+    <div class="row"><button class="main" id="yes">19세 이상이에요, 시작하기</button><button id="no">아니에요</button></div>
+  </div>
+  <div id="tools" hidden>
+    <div class="row tabs" id="tabs" role="group" aria-label="도구"></div>
+    <div class="box" id="t-0"><div class="row" id="devs" role="group" aria-label="기기"></div><div class="row sw" id="dots" role="group" aria-label="기기 색"></div><p class="note" id="dname"></p></div>
+    <div class="box" id="t-1" hidden><div class="row sw" id="shapes" role="group" aria-label="스톤 모양"></div><div class="row sw" id="cols" role="group" aria-label="스톤 색"></div>
+      <label class="r">크기<input type="range" id="size" min="1.5" max="9" step=".5"><output id="sizeo"></output></label><label class="r">각도<input type="range" id="ang" min="0" max="350" step="10"><output id="ango"></output></label>
+      <div class="row"><button id="mix">색 섞기</button><button id="mir">좌우 대칭</button><button id="fol">긋는 방향 따라가기</button></div></div>
+    <div class="box" id="t-2" hidden><div class="row" id="guides" role="group" aria-label="밑그림"></div><p class="note">밑그림을 따라 그으면 딱 맞게 붙어요. 밑그림 밖에도 자유롭게 박을 수 있어요.</p><div class="row"><button id="auto">밑그림 한 번에 채우기</button></div></div>
+    <div class="box" id="t-3" hidden><div class="row"><input id="say" maxlength="14" placeholder="이름이나 문구" aria-label="넣을 문구" autocomplete="off"></div><div class="row"><button id="dir"></button><button id="big"></button><button id="put" class="main" style="min-height:44px!important">이 문구 박기</button></div><p class="note">한글, 영어, 숫자 모두 돼요. 띄어쓰면 줄이 바뀌어요.</p></div>
+    <div class="box" id="t-4" hidden><div class="row" id="spaces" role="group" aria-label="공간"></div><p class="note">고른 공간은 완성 이미지에도 그대로 담겨요. 기기 색에 따라 빛깔이 달라져요.</p></div>
+    <div class="row" id="acts" role="group" aria-label="손 도구"></div>
+    <div class="row"><button class="main" id="fin">완성하기</button></div>
+  </div>
+  <div class="done" id="done" hidden>
+    <h2>완성했어요</h2><p id="dsum"></p><ul id="dlist"></ul>
+    <div class="row"><button class="main" id="go">직접 만나보기</button></div>
+    <div class="row"><button id="save" hidden>이미지 저장</button><button id="link" hidden>링크로 공유</button><button id="copy">주문서 복사</button><button id="back">더 꾸미기</button></div>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="studio.js"></script>
+<script src="space.js"></script>
+<script src="meet.js"></script>
+</body>
+</html>
