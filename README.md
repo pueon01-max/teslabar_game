@@ -2,7 +2,7 @@
 
 구슬을 굴려 스톤을 모으고, 모은 스톤으로 기기를 꾸민 뒤 내 손에 쥐어보는 3D 웹 게임이에요. 19세 이상만 이용할 수 있어요.
 
-- 주소: https://pueon01-max.github.io/teslabar_game/
+- 주소: https://teslabargame.vercel.app (예전 주소 https://pueon01-max.github.io/teslabar_game/ 로 들어오면 여기로 넘어와요)
 - 기기: 네오핏 에어, 네오핏, X-POD (모두 무니코틴)
 
 ## 흐름
