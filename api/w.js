@@ -1,0 +1,10 @@
+// 친구가 받는 작품 링크. 카톡은 여기서 제목과 그림을 읽고, 사람은 게임으로 넘어간다
+const API='https://bfylcfvxqxqkifmiqxvf.supabase.co/functions/v1/cubic',KEY='sb_publishable_yi1s4fww-CNzBevPgjoHyw_DO_usUqW';
+const DEV=[['네오핏 에어',['포카리','라임 아이스','알로에 아이스','애플망고배','자스민','그레이']],['네오핏',['스라체','블그레','아샷추','자허블']],['X-POD',['에쉬핑크','라일락퍼플','아보카도그린','쉐도우그레이','건블랙']]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+module.exports=async(q,s)=>{
+ const id=String(q.query.id||''),site='https://'+(process.env.VERCEL_PROJECT_PRODUCTION_URL||q.headers.host);let w=null;
+ if(/^[a-z2-9]{8}$/.test(id))try{const r=await fetch(`${API}/api/works/${id}?forceFunctionRegion=ap-northeast-2`,{headers:{apikey:KEY}});if(r.ok)w=await r.json()}catch(e){}
+ const D=w&&DEV[w.dev],to=w?`/?s=2#w=${id}`:'/?s=2',t=D?`${w.name}님이 꾸민 ${D[0]} ${D[1][w.col]||''}`.trim():'테슬라 큐빅',d=D?`큐빅 ${w.n}개로 꾸몄어요. 눌러서 돌려보고, 내 것도 꾸며보세요. 19세 이상`:'큐빅으로 내 기기를 꾸며보세요. 19세 이상',im=w&&w.og||site+'/og-cubic.jpg';
+ s.setHeader('Content-Type','text/html; charset=utf-8');s.setHeader('Cache-Control',w?'public, s-maxage=300':'no-store');
+ s.status(200).send(`<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="rating" content="adult"><title>${esc(t)}</title><meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="og:site_name" content="테슬라 큐빅"><meta property="og:title" content="${esc(t)}"><meta property="og:description" content="${esc(d)}"><meta property="og:image" content="${esc(im)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="${esc(site+'/w/'+id)}"><meta name="twitter:card" content="summary_large_image"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#020607;color:#fff;font:17px/1.6 sans-serif}a{color:#fff}</style></head><body><a href="${esc(to)}">꾸민 기기 보러 가기</a><script>location.replace(${JSON.stringify(to)})</script></body></html>`)};
